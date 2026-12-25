@@ -4,14 +4,14 @@ const text=(c,s,x,y,z,col,a)=>{c.save();c.globalAlpha=a;c.font=`${z}px HelvB`;c.
 function mach(c,t,x,y,s,ph,o={}){const T=hold(t,3),l=lurch(T,ph);const v=o.v??70;const X=x-l.adv*v*s;
  at(c,X,y,0,s,()=>machine(c,{t:T,roll:o.sog?0:-l.adv*v/146*2.2,bob:l.bob,...o}));
  if(!o.nodust){trail(c,hold(t,2),X-330*s,y-10*s,{r:44*s,up:90*s,sp:190*s,vx:-60*s,rate:9});trail(c,hold(t,2)+3,X+380*s,y-6*s,{r:34*s,up:70*s,sp:60*s,vx:150*s,rate:7})}return X}
-function backdrop(c,cam=0,t=0,yo=0){sky(c,1500-cam*.03,190+yo*.3);cloud(c,300-cam*.05+t*6,170+yo*.4,1);cloud(c,1050-cam*.06+t*8,300+yo*.4,.7);cloud(c,1900-cam*.05+t*6,120+yo*.4,1.2);cloud(c,2500-cam*.05,250+yo*.4,.9);
+function backdrop(c,cam=0,t=0,yo=0){sky(c,1500-cam*.03,190+yo*.3);SK.air?.(c,t,0,W);cloud(c,300-cam*.05+t*6,170+yo*.4,1);cloud(c,1050-cam*.06+t*8,300+yo*.4,.7);cloud(c,1900-cam*.05+t*6,120+yo*.4,1.2);cloud(c,2500-cam*.05,250+yo*.4,.9);
  for(let i=0;i<9;i++)peak(c,i*420-120-cam*.22,690+yo+(i%2)*20,360+rnd(i)*160,200+rnd(i+4)*150,i%3==1?'#ffe9ef':K.ice,i%3==1?'#efc3d6':'#c7e1f1');
  hills(c,cam*.35,700+yo,26,330,K.snow3,1);hills(c,cam*.55,752+yo,22,260,K.snow2,2)}
 function plain(c,cam,y){hills(c,cam,y,12,420,K.snow,4);c.strokeStyle=K.snow2;c.lineWidth=9;c.lineCap='round';for(let i=0;i<34;i++){const x=rnd(i)*4400-cam,yy=y+50+rnd(i+50)*260,w=60+rnd(i+9)*160;if(x<-300||x>W+100)continue;c.beginPath();c.moveTo(x,yy);c.quadraticCurveTo(x+w/2,yy-16,x+w,yy);c.stroke()}}
 const canister=(c,t,t0,p0,p1,dur,h,s,k)=>{const u=(t-t0)/dur;if(u<0||u>1)return;const x=lerp(p0[0],p1[0],u),y=lerp(p0[1],p1[1],u)-h*4*u*(1-u);const T=hold(t,2);for(let i=1;i<6;i++){const v=u-i*.045;if(v>0)puff(c,lerp(p0[0],p1[0],v),lerp(p0[1],p1[1],v)-h*4*v*(1-v),(20-i*3)*s*1.6,i+k)}cane(c,x,y,-T*14+k,s,k%2?K.red:K.green)};
 
 /* scenes: [duration, draw(c,t)] */
-const caption=(c,t,a=1)=>{c.fillStyle='#000';c.fillRect(0,0,W,H);text(c,'Somewhere in the Deep Freeze, December 24th',W/2,H/2+24,74,'#fff',ss(.4,1.3,t)*(1-ss(3.5,4.3,t))*a)};
+const caption=(c,t,a=1)=>{c.fillStyle='#000';c.fillRect(0,0,W,H);text(c,SK.open||'Somewhere in the Deep Freeze, December 24th',W/2,H/2+24,74,'#fff',ss(.4,1.3,t)*(1-ss(3.5,4.3,t))*a)};
 function wide(c,t){const cam=2380*ss(1.3,6.2,t);backdrop(c,cam,t);
  for(let i=0;i<8;i++)tree(c,1500+i*330+rnd(i)*120-cam*.8,790,.5+rnd(i)*.25);
  plain(c,cam,800);fort(c,170-cam,930,.98,hold(t,2));
@@ -126,7 +126,7 @@ function victory(c,t){const T=hold(t,2);backdrop(c,300,t,30);sea(c,hold(t,3),800
  wall(c,-20,W+20,890,220);crenels(c,-20,W+20,890,1.25);
  for(let i=0;i<46;i++){const x=rnd(i+20)*W+Math.sin(T*2+i)*20,y=((rnd(i+60)*1200+T*(210+170*rnd(i)))%1250)-60;lentil(c,x,y,10+9*rnd(i),CAND[i%6],T*4+i)}
  flakes(c,t);const a=ss(.7,1.5,t);
- for(const [s,y,z] of [['Happy holidays to all cookie chompers',210,78],['Fort Crumble',330,100]]){c.save();c.globalAlpha=a;c.font=`${z}px HelvB`;c.textAlign='center';c.lineJoin='round';c.strokeStyle='#fffdf7';c.lineWidth=20;c.strokeText(s,W/2,y);c.fillStyle='#8c1730';c.fillText(s,W/2,y);c.restore()}}
+ for(const [s,y,z] of [[SK.greet||'Happy holidays to all cookie chompers',210,78],['Fort Crumble',330,100]]){c.save();c.globalAlpha=a;c.font=`${z}px HelvB`;c.textAlign='center';c.lineJoin='round';c.strokeStyle='#fffdf7';c.lineWidth=20;c.strokeText(s,W/2,y);c.fillStyle='#8c1730';c.fillText(s,W/2,y);c.restore()}}
 const CH=.5;// chomp period
 function feast(c,t){const T=hold(t,2),n=Math.floor(T/CH),u=(T%CH)/CH;backdrop(c,1100,t,60);plain(c,500,800);
  tree(c,180,850,.9);lolly(c,1760,850,1.2,K.green);

@@ -19,10 +19,13 @@ python3 -m http.server
 | `index.html` | Page, intro film overlay, Home Screen bar |
 | `game.js` | Rules, computer player, walrus school, sound chip, drawing |
 | `art.js` | Characters and scenery, all drawn in code |
+| `skins.js` | Seasonal skins, worn by date or picked from the title screen. See `SEASONS.md` |
 | `bed.mp3`, `bed-normal.mp3`, `bed-hard.mp3` | Music for Easy, Normal and Hard, made with Suno |
-| `intro.mp4` | The film |
-| `sw.js` | Offline play. Raise the number in `CACHE` if you rename or remove files |
-| `tools/film/` | Source for the film and its sound effects |
+| `intro.mp4`, `film-*.mp4` | The film, once per skin |
+| `sw.js` | Offline play. Raise the number in `CACHE` with each release |
+| `tools/film/` | Source for the film. `tools/film/render.sh <skin>` renders one |
+| `tools/test.js` | Plays every lesson, full matches and every skin in a phone-sized browser |
+| `tools/claude/index.html` | The same page without the Home Screen parts, for the Claude copy |
 
 Balance numbers (map width, unit speed, shells, star levels) sit together at the top of `game.js` in `TUNE` and `LV`.
 
