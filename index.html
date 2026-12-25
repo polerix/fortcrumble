@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Fort Crumble</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="Two gingerbread castles, one cookie war. A silly turn-based artillery game for one or two players, with a very hungry walrus.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fort Crumble"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#54bde8">
+<meta property="og:title" content="Fort Crumble"><meta property="og:description" content="Two gingerbread castles, one cookie war. A silly turn-based artillery game for one or two players, with a very hungry walrus."><meta property="og:image" content="https://polerix.github.io/fortcrumble/icons/share.jpg"><meta property="og:url" content="https://polerix.github.io/fortcrumble/">
+<link rel="stylesheet" href="fonts/titan-one.css">
+<style>
+html,body{margin:0;height:100%;background:#54bde8;overflow:hidden;overscroll-behavior:none;font-family:"Titan One","Arial Rounded MT Bold",Impact,sans-serif;color:#4b2512;-webkit-text-size-adjust:100%}
+#g{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#safe{position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+[hidden]{display:none!important}
+button,label{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:4px solid #4b2512;border-radius:16px;min-height:48px;padding:6px 18px;cursor:pointer;font-size:18px}
+button:focus-visible,input:focus-visible{outline:4px solid #f8c630;outline-offset:2px}
+/* intro film */
+#film{position:fixed;inset:0;z-index:5;background:#000;display:flex;flex-direction:column}
+.rot #film{inset:auto;top:0;left:0;width:100vh;height:100vw;width:100dvh;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
+#vid{flex:1;min-height:0;width:100%;object-fit:contain;display:block}
+#film nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(18px,env(safe-area-inset-right,0px)) max(8px,calc(env(safe-area-inset-bottom,0px)*.6)) max(18px,env(safe-area-inset-left,0px));background:#4b2512;color:#fffdf7}
+.rot #film nav{padding:8px max(18px,env(safe-area-inset-bottom,0px)) 8px max(18px,env(safe-area-inset-top,0px))}
+#film label{display:flex;align-items:center;gap:10px;min-height:48px;font-size:17px;cursor:pointer}
+#skipfilm{width:28px;height:28px;margin:0;accent-color:#2fa866}
+#closefilm{background:#2fa866;color:#fff}#soundfilm,#playfilm{background:#f8c630;color:#4b2512}
+/* add to Home Screen bar */
+#bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:4;align-items:center;gap:12px;padding:10px 12px max(10px,env(safe-area-inset-bottom,0px));background:#fffdf7;border-top:5px solid #4b2512;font-size:15px;line-height:1.25}
+#bar img{width:52px;height:52px;border-radius:12px;flex:none}#bar div{flex:1;min-width:0}#bar b{display:block;font-weight:400;font-size:18px;color:#a81c36}
+#bar svg{width:19px;height:22px;vertical-align:-4px}#barx{background:none;border:0;padding:0;width:44px;flex:none;font-size:26px}#barask{background:#2fa866;color:#fff}
+.bar #bar{display:flex}.bar #g{height:calc(100% - var(--bar,100px))}
+</style></head><body>
+<canvas id="g" role="img" aria-label="Fort Crumble, a two-castle cookie artillery game. Keys: 1, 2 and 3 play cards, F floods, M mutes, Enter starts.">Fort Crumble needs a browser with canvas support.</canvas>
+<div id="safe"></div>
+<div id="bar" role="region" aria-label="Add Fort Crumble to your Home Screen"><img src="icons/icon-192.png" alt="">
+<div><b>Play full screen</b><span id="barios">Tap <svg viewBox="0 0 19 22" fill="none" stroke="#205f9f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Share"><path d="M9.500 14V2M5.500 5.500 9.500 1.500l4 4M5 9H2.500v11.500h14V9H14"/></svg> Share, then Add to Home Screen. No Share button? Tap ••• first.</span><span id="barand" hidden>Open the browser menu, then tap Add to Home screen.</span></div>
+<button id="barask" hidden>Install</button><button id="barx" aria-label="Close">×</button></div>
+<div id="film" hidden role="dialog" aria-label="Fort Crumble film"><video id="vid" playsinline preload="none" poster="poster.jpg"></video>
+<nav><label><input type="checkbox" id="skipfilm">Skip at launch</label><button id="soundfilm" hidden>Sound on</button><button id="playfilm" hidden>Play film</button><button id="closefilm">Go to game</button></nav></div>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body></html>

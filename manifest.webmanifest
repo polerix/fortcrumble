@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Fort Crumble",
+  "short_name": "Fort Crumble",
+  "description": "Two gingerbread castles, one cookie war.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#54bde8",
+  "theme_color": "#54bde8",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
